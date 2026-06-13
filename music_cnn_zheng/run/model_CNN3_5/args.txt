@@ -1,0 +1,5 @@
+AdamW
+lr: 0.01
+decay_weights = 1e-5
+criterion: Cross Entropy
+scheduler: MultiStepLR

@@ -1,0 +1,4 @@
+Adam
+lr: 0.01
+decay_weights = 1e-4
+criterion: Cross Entropy

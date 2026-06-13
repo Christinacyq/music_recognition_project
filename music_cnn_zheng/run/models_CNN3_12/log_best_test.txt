@@ -1,0 +1,1 @@
+Epoch 180/200, Train Loss: 1.0645, Train Accuracy: 0.6912, Test Accuracy: 0.5957

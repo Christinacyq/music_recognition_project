@@ -1,0 +1,5 @@
+AdamW
+lr: 0.01
+decay_weights = 1e-4
+criterion: Cross Entropy
+model: models_CNN3_8 best model (trained in 100 epochs)

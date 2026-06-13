@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Recognition</title>
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f5;
+            color: #333;
+        }
+
+        /* Header Styling */
+        header {
+            background: linear-gradient(135deg, #4CAF50, #3E8E41);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            background-color: #333;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1rem;
+            padding: 10px 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #4CAF50;
+            border-radius: 5px;
+        }
+
+        /* Container and Section Styling */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #4CAF50;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section p, .section ol {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .section ol {
+            padding-left: 20px;
+        }
+
+        .section ol li {
+            margin-bottom: 10px;
+        }
+
+        /* Interactive Demo Styling */
+        .demo form {
+            display: inline-block;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .demo input[type="file"] {
+            padding: 10px;
+            font-size: 1rem;
+        }
+
+        .demo button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            color: white;
+            background: #4CAF50;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .demo button:hover {
+            background-color: #3E8E41;
+        }
+
+        /* Chart Section Styling */
+        .chart img {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* Hover Effects */
+        .section:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .demo input[type="file"], .demo button {
+                font-size: 0.9rem;
+                padding: 8px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Music Recognition Project</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#demo">Try It Out</a></li>
+            <li><a href="#dataset">Dataset</a></li>
+            <li><a href="#visualizations">Visualizations</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Introduction Section -->
+        <div class="section" id="introduction">
+            <h2>Introduction</h2>
+            <p>Welcome to our music recognition project! This tool can identify music genres or songs by analyzing audio data. It uses machine learning to make predictions based on patterns in the music.</p>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="section" id="how-it-works">
+            <h2>How It Works</h2>
+            <p>The model processes audio files in the following steps:</p>
+            <ol>
+                <li><strong>Feature Extraction:</strong> Converts audio signals into a spectrogram (visual representation of sound).</li>
+                <li><strong>Processing:</strong> Analyzes the spectrogram using a neural network to detect patterns.</li>
+                <li><strong>Prediction:</strong> Outputs the recognized genre or song based on the learned patterns.</li>
+            </ol>
+        </div>
+
+        <!-- Interactive Demo Section -->
+        <div class="section demo" id="demo">
+            <h2>Try It Out</h2>
+            <p>Upload an audio file, and the model will predict the music genre:</p>
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <input type="file" name="audioFile" accept="audio/*" required>
+                <br><br>
+                <button type="submit">Recognize Music</button>
+            </form>
+        </div>
+
+        <!-- Dataset Section -->
+        <div class="section" id="dataset">
+            <h2>Dataset</h2>
+            <p>The model was trained on a dataset containing thousands of labeled audio files across various music genres.</p>
+        </div>
+
+        <!-- Visualization Section -->
+        <div class="section chart" id="visualizations">
+            <h2>Visualizations</h2>
+            <p>Below is a spectrogram of a sample audio file and a confusion matrix showing the model's performance:</p>
+            <img src="spectrogram-placeholder.png" alt="Spectrogram" width="600">
+            <p>Sample Spectrogram</p>
+            <img src="confusion-matrix-placeholder.png" alt="Confusion Matrix" width="600">
+            <p>Confusion Matrix</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Music Recognition Project</p>
+    </footer>
+</body>
+</html>

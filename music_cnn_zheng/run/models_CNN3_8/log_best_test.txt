@@ -1,0 +1,1 @@
+Epoch 99/100, Train Loss: 1.5944, Train Accuracy: 0.5428, Test Accuracy: 0.5106
